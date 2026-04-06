@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+import java.util.LinkedList;
 
 public class Main {
 
@@ -7,32 +7,34 @@ public class Main {
         // Welcome message
         System.out.println("=== Train Consist Management App ===");
 
-        // Create ArrayList for passenger bogies
-        ArrayList<String> bogies = new ArrayList<>();
+        // Create LinkedList for train consist
+        LinkedList<String> train = new LinkedList<>();
 
-        // Adding bogies (Create operation)
-        bogies.add("Sleeper");
-        bogies.add("AC Chair");
-        bogies.add("First Class");
+        // Add bogies (initial formation)
+        train.add("Engine");
+        train.add("Sleeper");
+        train.add("AC");
+        train.add("Cargo");
+        train.add("Guard");
 
-        // Display bogies after insertion (Read operation)
-        System.out.println("\nBogies after addition:");
-        System.out.println(bogies);
+        System.out.println("\nInitial Train Consist:");
+        System.out.println(train);
 
-        // Remove a bogie (Delete operation)
-        bogies.remove("AC Chair");
+        // Insert Pantry Car at position 2 (index starts from 0)
+        train.add(2, "Pantry");
 
-        // Display bogies after removal
-        System.out.println("\nBogies after removal of AC Chair:");
-        System.out.println(bogies);
+        System.out.println("\nAfter adding Pantry at position 2:");
+        System.out.println(train);
 
-        // Check if a bogie exists (Search operation)
-        boolean exists = bogies.contains("Sleeper");
+        // Remove first and last bogie
+        train.removeFirst();
+        train.removeLast();
 
-        System.out.println("\nDoes 'Sleeper' bogie exist? " + exists);
+        System.out.println("\nAfter removing first and last bogie:");
+        System.out.println(train);
 
-        // Final state of the list
-        System.out.println("\nFinal list of bogies:");
-        System.out.println(bogies);
+        // Final ordered train consist
+        System.out.println("\nFinal Train Consist:");
+        System.out.println(train);
     }
 }
